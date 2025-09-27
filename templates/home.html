@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}الصفحة الرئيسية - المطبعة{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px;">
+    <h1><a href="{% url 'about' %}" style="color: inherit; text-decoration: none;">مرحباً بكم في مطابع هاي ون برينت</a></h1>
+    <p>نحن مطبعة متخصصة في تقديم خدمات الطباعة والإعلان بأعلى جودة وأفضل الأسعار.</p>
+
+    <h2>عن المطبعة</h2>
+    <p>مطبتنا هي واحدة من أفضل المطابع في المنطقة، حيث نقدم خدمات متنوعة تشمل الطباعة على جميع أنواع الورق والأقمشة، بالإضافة إلى تصميم الإعلانات واللوحات الترويجية.</p>
+
+    <h2>أنواع الطباعات</h2>
+    <ul style="list-style-type: none; padding: 0;">
+        <li>طباعة الكتب والمجلات</li>
+        <li>طباعة البطاقات الشخصية والدعوات</li>
+        <li>طباعة الملصقات والإعلانات</li>
+        <li>طباعة اللوحات الإعلانية</li>
+    </ul>
+
+    <h2>أنواع المطبوعات</h2>
+    <ul style="list-style-type: none; padding: 0;">
+        <li>الأكياس الورقية والقماشية</li>
+        <li>الطباعة على التيشرتات والملابس</li>
+        <li>الطباعة على الأكواب والأدوات</li>
+        <li>الطباعة على اللوحات واللافتات</li>
+    </ul>
+
+    <h2>الخدمات التي نقدمها</h2>
+    <ul style="list-style-type: none; padding: 0;">
+        <li>تصميم جرافيكي احترافي</li>
+        <li>طباعة عالية الجودة</li>
+        <li>تسليم سريع وموثوق</li>
+        <li>استشارات مجانية للعملاء</li>
+        <li>أسعار تنافسية</li>
+    </ul>
+
+    <p>إذا كنت بحاجة إلى أي خدمة طباعة أو إعلان، لا تتردد في الاتصال بنا. نحن هنا لمساعدتك في تحقيق رؤيتك.</p>
+
+    <a href="{% url 'product_list' %}" style="display:inline-block; margin-top:30px; background:#007bff; color:#fff; padding:10px 28px; border-radius:8px; font-weight:bold; text-decoration:none; box-shadow:0 2px 8px #007bff33;">تصفح المنتجات</a>
+</div>
+{% endblock %}

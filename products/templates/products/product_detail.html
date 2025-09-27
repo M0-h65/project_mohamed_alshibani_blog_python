@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+    <h1>{{ product.name }}</h1>
+    {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" width="400">
+    {% endif %}
+    <p>{{ product.description }}</p>
+    <p>السعر: {{ product.price }}</p>
+    <a href="{% url 'product_list' %}" style="display:inline-block; margin-top:30px; background:#007bff; color:#fff; padding:10px 28px; border-radius:8px; font-weight:bold; text-decoration:none; box-shadow:0 2px 8px #007bff33;">العودة إلى قسم المنتجات</a>
+
+    
+        
+    <hr>
+    <h2>أضف تعليقك</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">إرسال التعليق</button>
+    </form>
+    <hr>
+    <h2>التعليقات</h2>
+    {% for comment in comments %}
+        <div style="border:1px solid #ccc; margin-bottom:10px; padding:10px;">
+            <strong>{{ comment.name }}</strong> <span style="color:gray;">({{ comment.created_at|date:'Y-m-d H:i' }})</span><br>
+            <span>{{ comment.comment }}</span>
+        </div>
+    {% empty %}
+        <p>لا توجد تعليقات بعد.</p>
+    {% endfor %}
+{% endblock %}
+
+

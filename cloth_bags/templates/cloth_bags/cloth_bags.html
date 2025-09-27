@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}الأكياس القماشية{% endblock %}
+
+{% block content %}
+    <h1 style="color:#007bff;">الأكياس القماشية</h1>
+    <p style="font-size:1.1em;">أكياس قماشية متينة وقابلة لإعادة الاستخدام، مثالية للتسوق اليومي أو الحملات الدعائية، مع إمكانية الطباعة والتخصيص.</p>
+    <div class="product-list">
+        {% for cloth_bag in cloth_bags %}
+            <div class="product-item">
+                <h2>{{ cloth_bag.name }}</h2>
+                {% if cloth_bag.image %}
+                    <img src="{{ cloth_bag.image.url }}" alt="{{ cloth_bag.name }}" width="200">
+                {% endif %}
+                <p>{{ cloth_bag.description|truncatechars:100 }}</p>
+                <p>السعر: {{ cloth_bag.price }}</p>
+            </div>
+        {% empty %}
+            <p>لا توجد أكياس قماشية متاحة حاليًا.</p>
+        {% endfor %}
+    </div>
+    <a href="{% url 'product_list' %}" style="display:inline-block; margin-top:30px; background:#007bff; color:#fff; padding:10px 28px; border-radius:8px; font-weight:bold; text-decoration:none; box-shadow:0 2px 8px #007bff33;">العودة للصفحة الرئيسية</a>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}المطبوعات{% endblock %}
+
+{% block content %}
+    <h1 style="color:#007bff;">المطبوعات</h1>
+    <p style="font-size:1.1em;">نقدم جميع خدمات الطباعة الحديثة بجودة عالية، من كروت الأعمال إلى البروشورات والملصقات. فريقنا يضمن لك أفضل النتائج في كل مشروع.</p>
+    <div class="product-list">
+        {% for print in prints %}
+            <div class="product-item">
+                <h2>{{ print.name }}</h2>
+                {% if print.image %}
+                    <img src="{{ print.image.url }}" alt="{{ print.name }}" width="200">
+                {% endif %}
+                <p>{{ print.description|truncatechars:200 }}</p>
+                <p>السعر: {{ print.price }}</p>
+            </div>
+        {% empty %}
+            <p>لا توجد مطبوعات متاحة حاليًا.</p>
+        {% endfor %}
+    </div>
+    <a href="{% url 'product_list' %}" style="display:inline-block; margin-top:30px; background:#007bff; color:#fff; padding:10px 28px; border-radius:8px; font-weight:bold; text-decoration:none; box-shadow:0 2px 8px #007bff33;">العودة للصفحة الرئيسية</a>
+{% endblock %}

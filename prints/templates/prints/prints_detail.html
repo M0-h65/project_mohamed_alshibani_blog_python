@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ print.name }}{% endblock %}
+
+{% block content %}
+    <h1>{{ print.name }}</h1>
+    {% if print.image %}
+        <img src="{{ print.image.url }}" alt="{{ print.name }}" width="400">
+    {% endif %}
+    <p>{{ print.description }}</p>
+    <p>السعر: {{ print.price }}</p>
+    <a href="{% url 'prints_list' %}" style="display:inline-block; margin-top:30px; background:#007bff; color:#fff; padding:10px 28px; border-radius:8px; font-weight:bold; text-decoration:none; box-shadow:0 2px 8px #007bff33;">العودة إلى قسم المطبوعات</a>
+         
+    <hr>
+    <h2>أضف تعليقك</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">إرسال التعليق</button>
+    </form>
+    <hr>
+    <h2>التعليقات</h2>
+    {% for comment in comments %}
+        <div style="border:1px solid #ccc; margin-bottom:10px; padding:10px;">
+            <strong>{{ comment.name }}</strong> <span style="color:gray;">({{ comment.created_at|date:'Y-m-d H:i' }})</span><br>
+            <span>{{ comment.comment }}</span>
+        </div>
+    {% empty %}
+        <p>لا توجد تعليقات بعد.</p>
+    {% endfor %}
+{% endblock %}
+

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}باقات وعلب هدايا{% endblock %}
+
+{% block content %}
+    <h1 style="color:#007bff;">باقات وعلب هدايا</h1>
+    <p style="font-size:1.2em; color:#333; font-weight:bold; line-height:1.5; margin:20px 0; text-align:center;">نوفر لك باقات متنوعة من الهدايا وعلب الإعلانية.</p>
+    <ul style="margin:20px 0; font-size:1.1em; font-weight:bold; color:#000; line-height:1.6;">
+        <li>خدمات دعاية احترافية</li>
+        <li>إعلانات مخصصة</li>
+        <li>تصاميم إبداعية</li>
+        <li>توصيل سريع</li>
+    </ul>
+    <div class="product-list">
+        {% for more_detail in more_details %}
+            <div class="product-item">
+                <h2><a href="{% url 'more_details_detail' more_detail.pk %}">{{ more_detail.title }}</a></h2>
+                {% if more_detail.image %}
+                    <img src="{{ more_detail.image.url }}" alt="{{ more_detail.title }}" width="200">
+                {% endif %}
+                <p>{{ more_detail.content|truncatechars:100 }}</p>
+                <p>السعر: {{ more_detail.price }}</p>
+            </div>
+        {% empty %}
+            <p>لا توجد تفاصيل إضافية متاحة حاليًا.</p>
+        {% endfor %}
+    </div>
+    <a href="{% url 'home' %}" style="display:inline-block; margin-top:30px; background:#007bff; color:#fff; padding:10px 28px; border-radius:8px; font-weight:bold; text-decoration:none; box-shadow:0 2px 8px #007bff33;">العودة إلى الصفحة الرئيسية</a>
+{% endblock %}
+

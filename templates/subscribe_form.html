@@ -1,0 +1,8 @@
+<form method="post" id="subscribe-popup-form" style="margin:20px 0;">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" id="subscribe-confirm-btn">تأكيد</button>
+</form>
+{% if message %}
+    <div id="subscribe-success-message" style="color:green; font-weight:bold;">{{ message }}</div>
+{% endif %}

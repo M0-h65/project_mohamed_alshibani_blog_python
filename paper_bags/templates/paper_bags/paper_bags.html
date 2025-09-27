@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}الأكياس الورقية{% endblock %}
+
+{% block content %}
+    <h1 style="color:#007bff;">الأكياس الورقية</h1>
+    <p style="font-size:1.1em;">نوفر لك أكياس ورقية صديقة للبيئة بتصاميم عصرية وجودة ممتازة تناسب جميع الاستخدامات التجارية والشخصية.</p>
+    <div class="product-list">
+        {% for paper_bag in paper_bags %}
+            <div class="product-item">
+                <h2>{{ paper_bag.name }}</h2>
+                {% if paper_bag.image %}
+                    <img src="{{ paper_bag.image.url }}" alt="{{ paper_bag.name }}" width="200">
+                {% endif %}
+                <p>{{ paper_bag.description|truncatechars:100 }}</p>
+                <p>السعر: {{ paper_bag.price }}</p>
+            </div>
+        {% empty %}
+            <p>لا توجد أكياس ورقية متاحة حاليًا.</p>
+        {% endfor %}
+    </div>
+    <a href="{% url 'product_list' %}" style="display:inline-block; margin-top:30px; background:#007bff; color:#fff; padding:10px 28px; border-radius:8px; font-weight:bold; text-decoration:none; box-shadow:0 2px 8px #007bff33;">العودة للصفحة الرئيسية</a>
+{% endblock %}
